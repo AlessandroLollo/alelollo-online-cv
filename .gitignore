@@ -4,3 +4,6 @@ _site/
 .jekyll-metadata
 .jekyll-cache
 .DS_Store
+
+# GitHub Pages builds this project with Jekyll.
+/.nojekyll

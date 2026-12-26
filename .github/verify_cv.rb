@@ -6,7 +6,7 @@ require "tmpdir"
 require "uri"
 require "yaml"
 
-BASE = URI("https://cv.example/alelollo-online-cv/")
+BASE = URI("https://alessandrolollo.github.io/alelollo-online-cv/")
 INTERNAL = %w[
   AGENTS.md CURRENT_IMPLEMENTATION.md README.md docker-compose.yml Gemfile
   Gemfile.lock backlog/config.yml backlog/tasks/example.md _previews/example.png
@@ -73,10 +73,15 @@ Dir.mktmpdir("verify-cv-") do |tmp|
     File.write(file, "Internal test file\n")
   end
   abort ".nojekyll would disable the Pages build" if File.exist?(File.join(source, ".nojekyll"))
+  abort "Default GitHub Pages hosting requires no CNAME" if File.exist?(File.join(source, "CNAME"))
+
+  config = YAML.load_file(File.join(source, "_config.yml"))
+  unless config["url"] == "#{BASE.scheme}://#{BASE.host}" && config["baseurl"] == BASE.path.chomp("/")
+    abort "Expected Jekyll url and baseurl to match #{BASE}"
+  end
 
   system("bundle", "exec", "jekyll", "build", "--strict_front_matter",
-         "--baseurl", BASE.path.chomp("/"), "--destination", site,
-         chdir: source, exception: true)
+         "--destination", site, chdir: source, exception: true)
 
   leaked = Dir.children(site) & INTERNAL.map { |path| path.split("/").first }
   abort "Internal files published: #{leaked.join(', ')}" unless leaked.empty?
