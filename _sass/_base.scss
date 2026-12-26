@@ -1,9 +1,9 @@
 /* ======= Base ======= */
 body {
-  font-family: "Roboto", sans-serif;
+  font-family: system-ui, sans-serif;
   color: $text-color-secondary;
   background: $smoky-white;
-  font-size: 14px;
+  font-size: 16px;
   padding: 30px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -35,7 +35,14 @@ p {
 
 .wrapper {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: minmax(0, 7fr) minmax(250px, 3fr);
+  grid-template-areas: "resume identity" "resume details";
+  grid-template-rows: auto 1fr;
+  @if $sidebar-order == 1 {
+    grid-template-columns: minmax(250px, 3fr) minmax(0, 7fr);
+    grid-template-areas: "identity resume" "details resume";
+  }
+  overflow-wrap: anywhere;
   background: $theme-color;
   max-width: 1000px;
   margin: 0 auto;
@@ -44,8 +51,7 @@ p {
 }
 
 .sidebar-wrapper {
-  grid-column: span 3;
-  order: $sidebar-order;
+  font-size: 14px;
   background: $theme-color;
   color: #fff;
   a {
@@ -53,7 +59,6 @@ p {
   }
   .profile-container {
     padding: 30px;
-    //background: darken($theme-color, 10%);
     background: rgba(0, 0, 0, 0.2);
     text-align: center;
     color: #fff;
@@ -65,7 +70,7 @@ p {
     margin-bottom: 10px;
   }
   .tagline {
-    color: rgba(256, 256, 256, 0.6);
+    color: rgba(255, 255, 255, 0.92);
     font-size: 16px;
     font-weight: 400;
     margin-top: 0;
@@ -76,7 +81,6 @@ p {
   }
 
   .avatar {
-    //used for profile image
     max-width: 100px;
     margin-bottom: 15px;
     border: 0px solid #fff;
@@ -84,6 +88,7 @@ p {
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
   }
   .contact-list {
+    margin: 0;
     .fas,
     .fab,
     .far {
@@ -99,7 +104,7 @@ p {
     }
   }
   .container-block {
-    padding: 30px;
+    padding: 24px 20px;
   }
   .container-block-title {
     text-transform: uppercase;
@@ -121,20 +126,20 @@ p {
       }
     }
     .meta {
-      color: rgba(256, 256, 256, 0.6);
+      color: rgba(255, 255, 255, 0.92);
       font-weight: 500;
       margin-bottom: 0px;
       margin-top: 0;
     }
     .time {
-      color: rgba(256, 256, 256, 0.6);
+      color: rgba(255, 255, 255, 0.92);
       font-weight: 500;
       margin-bottom: 0px;
     }
   }
   .languages-container {
     .lang-desc {
-      color: rgba(256, 256, 256, 0.6);
+      color: rgba(255, 255, 255, 0.92);
     }
   }
 
@@ -160,10 +165,9 @@ p {
 }
 
 .main-wrapper {
-  grid-column: span 7;
-  order: $resume-order;
+  grid-area: resume;
   background: #fff;
-  padding: 60px;
+  padding: 36px clamp(24px, 4vw, 48px);
   .section-title {
     text-transform: uppercase;
     font-size: 20px;
@@ -174,7 +178,8 @@ p {
     margin-bottom: 20px;
   }
   .section {
-    margin-bottom: 60px;
+    margin-bottom: 44px;
+    scroll-margin-top: 20px;
   }
 
   .experiences-section,
@@ -208,7 +213,7 @@ p {
     position: absolute;
     right: 0;
     top: 0;
-    color: $text-grey;
+    color: $theme-color;
     flex: 25%;
   }
   .company,
@@ -216,7 +221,7 @@ p {
   .university,
   .cert-org {
     margin-bottom: 10px;
-    color: $text-grey;
+    color: $theme-color;
   }
 
   .project-title {
@@ -297,39 +302,83 @@ p {
   }
 }
 
-.pdf-button {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-  background: $theme-color;
-  color: #fff;
-  padding: 8px 15px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
+.identity {
+  grid-area: identity;
+}
+
+.additional-info {
+  grid-area: details;
+}
+
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid $divider;
   font-size: 14px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
-  visibility: hidden;
-
-  &:hover {
-    background: darken($theme-color, 10%);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  a {
+    padding: 6px 0;
   }
+}
 
-  &:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
+.main-wrapper a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
+.main-wrapper .experiences-section {
+  .item + .item {
+    border-top: 1px solid $divider;
+    padding-top: 24px;
   }
+  .meta {
+    margin-bottom: 12px;
+  }
+  .upper-row {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 4px;
+  }
+  .job-title {
+    flex: auto;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .time {
+    position: static;
+    flex: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  li + li {
+    margin-top: 6px;
+  }
+}
 
-  .fas {
-    margin-right: 5px;
-  }
+.pdf-button {
+  display: block;
+  margin: 0 20px 12px;
+  width: calc(100% - 40px);
+  padding: 10px;
+  border: 1px solid white;
+  border-radius: 5px;
+  background: white;
+  color: darken($theme-color, 12%);
+  font-weight: 600;
+  cursor: pointer;
+  i { margin-right: 6px; }
+  &:hover { background: $smoky-white; }
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.sidebar-wrapper :focus-visible {
+  outline-color: white;
 }

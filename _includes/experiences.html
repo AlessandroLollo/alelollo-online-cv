@@ -1,6 +1,6 @@
 {% assign experiences = site.data.data.experiences %}
 {% if experiences %}
-<section class="section experiences-section">
+<section id="experience" tabindex="-1" class="section experiences-section">
   <h2 class="section-title">
     <span class="fa-stack fa-xs">
       <i class="fas fa-circle fa-stack-2x"></i>
@@ -19,7 +19,7 @@
         <div class="time">{{ experience.time }}</div>
       </div><!--//upper-row-->
       {% if experience.link %}
-      <a href="{{ experience.link }}" target="_blank"><div class="company-link">{{ experience.company }}</div></a>
+      <a class="company-link" href="{{ experience.link }}" target="_blank">{{ experience.company }}</a>
       {% else %}
       <div class="company">{{ experience.company }}</div>
       {% endif %}

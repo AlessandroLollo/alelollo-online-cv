@@ -1,10 +1,10 @@
 {% assign sidebar = site.data.data.sidebar %}
-<div class="sidebar-wrapper">
+<header class="sidebar-wrapper identity">
 
   <div class="profile-container">
 
     {% if sidebar.avatar %}
-    <img class="avatar" src="{{ site.baseurl }}/assets/images/{{ sidebar.avatar }}" alt="profile picture" />
+    <img class="avatar" src="{{ site.baseurl }}/assets/images/{{ sidebar.avatar }}" alt="" />
     {% endif %}
 
     {% if sidebar.name %}
@@ -19,17 +19,7 @@
 
   {% include contact.html %}
 
-  {% if sidebar.education %}
-    {% include education.html %}
-  {% endif %}
-
-  {% include language.html %}
-  {% include interests.html %}
-
-  <!--
-  {% if sidebar.about %}
-    {% include about.html %}
-  {% endif %}
-  -->
-
-</div>
+  <button type="button" class="pdf-button" onclick="window.print()">
+    <i class="fas fa-print" aria-hidden="true"></i> Print / Save as PDF
+  </button>
+</header>
