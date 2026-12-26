@@ -25,30 +25,34 @@ def check_asset(site, parent, reference)
   uri
 end
 
-def check_page(site, route, cv)
-  file = File.join(site, route == "/" ? "index.html" : "print.html")
-  abort "#{route}: missing generated page #{file}" unless File.file?(file)
+def check_page(site, cv)
+  file = File.join(site, "index.html")
+  abort "CV: missing generated page #{file}" unless File.file?(file)
   html = File.read(file)
-  abort "#{route}: unrendered Liquid" if html.include?("{{") || html.include?("{%")
+  abort "CV: unrendered Liquid" if html.include?("{{") || html.include?("{%")
   page = Nokogiri::HTML(html)
   name = cv.fetch("sidebar").fetch("name")
   roles = cv.fetch("experiences").fetch("info").map { |job| job.fetch("role") }
-  abort "#{route}: missing CV name" unless page.at_css("h1")&.text&.strip == name
-  abort "#{route}: missing career profile" if page.css("#profile .summary").text.strip.empty?
+  abort "CV: missing name" unless page.at_css("h1")&.text&.strip == name
+  abort "CV: missing career profile" if page.css("#profile .summary").text.strip.empty?
   unless roles.any? && page.css("#experience .job-title").map { |h| h.text.strip } == roles
-    abort "#{route}: rendered roles differ from _data/data.yml"
+    abort "CV: rendered roles differ from _data/data.yml"
   end
 
-  url = URI.join(BASE, route.delete_prefix("/"))
+  buttons = page.css("button.pdf-button")
+  unless buttons.size == 1 && buttons.first.text.strip == "Save to PDF"
+    abort "CV: expected one Save to PDF button"
+  end
+
   portrait = page.at_css("img.avatar")&.[]("src")
   unless portrait == "#{BASE.path}assets/images/#{cv.fetch('sidebar').fetch('avatar')}"
-    abort "#{route}: missing or incorrect portrait"
+    abort "CV: missing or incorrect portrait"
   end
   unless page.at_css(%(link[rel="stylesheet"][href="#{BASE.path}assets/css/main.css"]))
-    abort "#{route}: missing main stylesheet"
+    abort "CV: missing main stylesheet"
   end
   page.css("img[src], script[src], link[href]").each do |node|
-    asset = check_asset(site, url, node["src"] || node["href"])
+    asset = check_asset(site, BASE, node["src"] || node["href"])
     next unless asset && asset.path.end_with?(".css")
 
     css = File.read(File.join(site, asset.path.delete_prefix(BASE.path)))
@@ -56,7 +60,7 @@ def check_page(site, route, cv)
       check_asset(site, asset, ref)
     end
   end
-  puts "#{route}: CV content and assets verified"
+  puts "CV: content and assets verified"
 end
 
 Dir.mktmpdir("verify-cv-") do |tmp|
@@ -86,7 +90,11 @@ Dir.mktmpdir("verify-cv-") do |tmp|
   leaked = Dir.children(site) & INTERNAL.map { |path| path.split("/").first }
   abort "Internal files published: #{leaked.join(', ')}" unless leaked.empty?
 
+  if %w[print print.html].any? { |path| File.exist?(File.join(site, path)) }
+    abort "The standalone print page must not be published"
+  end
+
   cv = YAML.load_file(File.join(source, "_data/data.yml"))
-  ["/", "/print"].each { |route| check_page(site, route, cv) }
+  check_page(site, cv)
   puts "Publication exclusions verified"
 end

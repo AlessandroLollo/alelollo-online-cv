@@ -13,13 +13,11 @@
     {% include sidebar.html %}
 
     <main class="main-wrapper">
-      {% unless page.print_view %}
       <nav class="section-links" aria-label="CV sections">
         {% if site.data.data.experiences %}<a href="#experience">{{ site.data.data.experiences.title }}</a>{% endif %}
         {% if site.data.data.oss %}<a href="#open-source">{{ site.data.data.oss.title }}</a>{% endif %}
         {% if site.data.data.skills %}<a href="#skills">{{ site.data.data.skills.title }}</a>{% endif %}
       </nav>
-      {% endunless %}
       {{ content }}
     </main>
 
@@ -32,7 +30,7 @@
     </aside>
   </div>
 
-  {% unless page.print_view %}{% include footer.html %}{% endunless %}
+  {% include footer.html %}
   {% include scripts.html %}
 </body>
 </html>
