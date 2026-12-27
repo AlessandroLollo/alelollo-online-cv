@@ -290,15 +290,19 @@ p {
 }
 
 .footer {
-  padding-top: 30px;
+  padding: 18px 12px;
+  text-wrap: balance;
   .copyright {
     line-height: 1.6;
     color: $text-color-secondary;
     font-size: 13px;
   }
 
-  .fa-heart {
-    color: $heart;
+  a {
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 }
 
