@@ -1,6 +1,12 @@
-# Cache
+# Generated site and local previews
 _site/
+/_previews/
+
+# Caches and OS metadata
 .sass-cache/
 .jekyll-metadata
 .jekyll-cache
 .DS_Store
+
+# GitHub Pages builds this project with Jekyll.
+/.nojekyll

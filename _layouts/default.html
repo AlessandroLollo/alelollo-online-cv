@@ -9,23 +9,28 @@
 {% include head.html %}
 
 <body>
-
-  <button onclick="generatePDF()" class="pdf-button d-print-none" id="pdfButton">
-    <i class="fas fa-file-pdf"></i>PDF
-  </button>
-
   <div class="wrapper">
     {% include sidebar.html %}
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+      <nav class="section-links" aria-label="CV sections">
+        {% if site.data.data.experiences %}<a href="#experience">{{ site.data.data.experiences.title }}</a>{% endif %}
+        {% if site.data.data.oss %}<a href="#open-source">{{ site.data.data.oss.title }}</a>{% endif %}
+        {% if site.data.data.skills %}<a href="#skills">{{ site.data.data.skills.title }}</a>{% endif %}
+      </nav>
       {{ content }}
-    </div>
+    </main>
+
+    <aside class="sidebar-wrapper additional-info">
+      {% if site.data.data.sidebar.education %}
+        {% include education.html %}
+      {% endif %}
+      {% include language.html %}
+      {% include interests.html %}
+    </aside>
   </div>
 
   {% include footer.html %}
-
   {% include scripts.html %}
-  <script src="{{ site.baseurl }}/assets/js/pdf-generator.js"></script>
 </body>
-
 </html>

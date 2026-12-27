@@ -15,7 +15,6 @@ sidebar:
   # Sidebar links
   email: alessandro.lollo@gmail.com
   #phone:
-  timezone: Europe/Rome
   citizenship:
   #website:
   linkedin: AlessandroLollo
@@ -91,8 +90,8 @@ experiences:
 
     - role: Data Engineering Manager
       time: 2020 - 2024
-      company: Cloud Academy
-      link: "https://cloudacademy.com/"
+      company: Cloud Academy (acquired by QA.com)
+      link: "https://qa.com/"
       details: |
         Led the creation, growth, and mentoring of the Data Engineering & Analytics team, driving initiatives that transformed how data was leveraged to support business decisions and enterprise customer analytics needs.
 

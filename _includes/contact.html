@@ -2,8 +2,8 @@
   <ul class="list-unstyled contact-list">
 
     {% if sidebar.email %}
-    <li class="email"><i class="fas fa-envelope"></i>
-      <a href="mailto:{{ sidebar.email }}">{{ sidebar.email }}</a>
+    <li class="email">
+      <a href="mailto:{{ sidebar.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> {{ sidebar.email }}</a>
     </li>
     {% endif %}
 
@@ -16,12 +16,6 @@
     {% if sidebar.citizenship %}
     <li class="phone"><i class="fas fa-passport"></i>
       <a href="">{{ sidebar.citizenship }}</a>
-    </li>
-    {% endif %}
-
-    {% if sidebar.timezone %}
-    <li class="timezone"><i class="fas fa-clock"></i>
-      <a href="https://worldtimeapi.org/timezone/{{ sidebar.timezone }}" target="_blank">{{ sidebar.timezone }} Timezone</a>
     </li>
     {% endif %}
 
@@ -38,8 +32,8 @@
     {% endif %}
 
     {% if sidebar.linkedin %}
-    <li class="linkedin"><i class="fab fa-linkedin"></i>
-      <a href="https://linkedin.com/in/{{ sidebar.linkedin }}" target="_blank">{{ sidebar.linkedin }}</a>
+    <li class="linkedin">
+      <a href="https://linkedin.com/in/{{ sidebar.linkedin }}" target="_blank" aria-label="LinkedIn – {{ sidebar.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i> {{ sidebar.linkedin }}</a>
     </li>
     {% endif %}
 
@@ -50,8 +44,8 @@
     {% endif %}
 
     {% if sidebar.github %}
-    <li class="github"><i class="fab fa-github"></i>
-      <a href="https://github.com/{{ sidebar.github }}" target="_blank">{{ sidebar.github }}</a>
+    <li class="github">
+      <a href="https://github.com/{{ sidebar.github }}" target="_blank" aria-label="GitHub – {{ sidebar.github }}"><i class="fab fa-github" aria-hidden="true"></i> {{ sidebar.github }}</a>
     </li>
     {% endif %}
 
