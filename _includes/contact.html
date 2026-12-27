@@ -19,12 +19,6 @@
     </li>
     {% endif %}
 
-    {% if sidebar.timezone %}
-    <li class="timezone">
-      <a href="https://worldtimeapi.org/timezone/{{ sidebar.timezone }}" target="_blank"><i class="fas fa-clock" aria-hidden="true"></i> {{ sidebar.timezone }} Timezone</a>
-    </li>
-    {% endif %}
-
     {% if sidebar.telegram %}
     <li class="telegram"><i class="fab fa-telegram"></i>
       <a href="https://t.me/{{ sidebar.telegram }}" target="_blank">{{ sidebar.telegram }}</a>

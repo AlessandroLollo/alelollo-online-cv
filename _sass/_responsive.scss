@@ -26,7 +26,7 @@
       justify-content: center;
       gap: 0 16px;
       li { margin: 0; text-align: center; }
-      .email, .timezone { flex-basis: 100%; }
+      .email { flex-basis: 100%; }
       a { display: block; padding: 8px 0; }
     }
     .pdf-button { margin: 0 auto; max-width: 340px; }
