@@ -1,90 +1,68 @@
-<a href="https://jekyll-themes.com">
-<img src="https://img.shields.io/badge/featured%20on-JT-red.svg" height="20" alt="Jekyll Themes Shield" >
-</a>
+# Alessandro Lollo's online CV
 
-# Orbit
-> This theme is designed by Xiaoying Riley at [3rd Wave Media](http://themes.3rdwavemedia.com/).
-> Visit [her website](http://themes.3rdwavemedia.com/) for more themes.
+This repository contains the Jekyll site for [Alessandro Lollo's CV](https://alessandrolollo.github.io/alelollo-online-cv/).
 
-I have made this into a Jekyll Theme. Checkout the live demo [here](https://online-cv.webjeda.com).
-
-<table>
-  <tr>
-    <th>Desktop</th>
-    <th>Mobile</th>
-  </tr>
-  <tr>
-    <td>
-        <img src="https://online-cv.webjeda.com/assets/images/desktop.png?raw=true" width="600"/>
-    </td>
-    <td>
-        <img src="https://online-cv.webjeda.com/assets/images/mobile.png?raw=true" width="250"/>
-    </td>
-  </tr>
-</table>
-
-## Installation
-
-* [Fork](https://github.com/sharu725/online-cv/fork) the repository;
-* Go to settings and set master branch as Github Pages source;
-* Your new site should be ready at `https://<username>.github.io/online-cv/`;
-* On the main CV page, select **Save to PDF** and choose the PDF destination in your browser’s print dialog.
-
-Change all the details from one place: `_data/data.yml`.
-
-### To preview/edit locally with docker
+## Run locally
 
 ```sh
-docker-compose up
+git clone https://github.com/AlessandroLollo/alelollo-online-cv.git
+cd alelollo-online-cv
 ```
 
-*docker-compose.yml* file is used to create a container that is reachable under <http://localhost:4000>.
-Changes *_data/data.yml* will be visible after a while.
+With Docker and Docker Compose, start the Jekyll server from the repository root.
 
-### Local machine
-
-* Get the repo into your machine 
-
-```bash
-git clone https://github.com/sharu725/online-cv.git
+```sh
+docker compose up
 ```
 
-* Install required ruby gems
+Open [the local CV](http://localhost:4000/alelollo-online-cv/) once Jekyll starts listening. The first run downloads the image and installs the gems. Press Ctrl+C to stop the server. To remove the stopped container and its network, run `docker compose down`.
 
-```bash
+For a native setup, use Ruby 3.1 to match CI and install the Bundler version listed in [Gemfile.lock](Gemfile.lock).
+
+```sh
+gem install bundler -v 2.3.19
 bundle install
-```
-
-* Serve the site locally
-
-```bash
 bundle exec jekyll serve
 ```
 
-* Navigate to `http://localhost:4000`
+The native server uses the same local URL. Restart Jekyll after changing [`_config.yml`](_config.yml).
 
+## Maintain the CV
 
-## Skins
+- Update contact details, the career profile, experience and other CV content in [`_data/data.yml`](_data/data.yml). Ask the owner before making cosmetic content changes and get explicit owner consent for substantive changes.
+- The [CV template](_includes/resume.html) assembles the sections. The [main stylesheet](assets/css/main.scss) loads the Sass partials in [`_sass/`](_sass), including the print styles in [`_print.scss`](_sass/_print.scss).
 
-There are 6 color schemes available:
+## Verify and preview changes
 
-| Blue | Turquoise | Green |
-|---------|---------|---------|
-| <img src="https://online-cv.webjeda.com/assets/images/blue.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/turquoise.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/green.jpg" width="300"/> |
+The [Verify CV workflow](.github/workflows/action.yaml) runs the [Ruby verifier](.github/verify_cv.rb) on pull requests. The verifier builds from the Git index, so stage only the intended changes before running it. It checks rendered CV content, local assets, the GitHub Pages URL configuration and publication exclusions.
 
-| Berry | Orange | Ceramic |
-|---------|---------|---------|
-| <img src="https://online-cv.webjeda.com/assets/images/berry.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/orange.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/ceramic.jpg" width="300"/> |
+```sh
+bundle exec ruby .github/verify_cv.rb
+```
 
-## Credits
+With the Docker preview running, use this equivalent command in a second terminal at the repository root.
 
-Thanks to [Nelson Estevão](https://github.com/nelsonmestevao) for all the [contributions](https://github.com/sharu725/online-cv/commits?author=nelsonmestevao).
+```sh
+docker compose exec jekyll bundle exec ruby .github/verify_cv.rb
+```
 
-Thanks to [t-h-e(sfrost)](https://github.com/t-h-e) for all the [contributions](https://github.com/sharu725/online-cv/commits?author=t-h-e).
+Review the local CV at narrow and wide viewport widths. Check the portrait, links, navigation and layout. Use **Save to PDF** on the CV to open the browser print dialog, select **Save as PDF** and review the A4 preview for page breaks and clipped text. The print styles hide the footer, section navigation and PDF button. Keep local screenshots and PDF previews in `_previews/`. Git ignores this directory and Jekyll excludes it from the site.
 
-Check out for more themes: [**Jekyll Themes**](http://jekyll-themes.com).
+## Deploy
 
-## Star History
+GitHub Pages builds the site from the root of `main`. Keep `url` and `baseurl` in [`_config.yml`](_config.yml) aligned with the project URL. After merging an approved pull request with a passing Verify CV check, confirm the Pages deployment succeeded and open the [published CV](https://alessandrolollo.github.io/alelollo-online-cv/) to check the page and its assets.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=sharu725/online-cv&type=Date)](https://star-history.com/#sharu725/online-cv&Date)
+## Track work in Backlog.md
 
+Use Backlog.md for CV work. In the maintainer's checkout, find or create the task before starting and record approvals, verification and status on that task. Use the Backlog CLI to update records.
+
+```sh
+backlog agent-instructions
+backlog task list
+```
+
+The maintainer's `backlog/` directory and local `AGENTS.md` live in the working copy. A fresh clone contains the site and CI configuration. Use the maintainer's Backlog workspace to access the existing task history.
+
+## Credits and licensing
+
+The site adapts [Orbit](https://themes.3rdwavemedia.com/bootstrap-templates/free/orbit-free-resume-cv-bootstrap-theme-for-developers/) by Xiaoying Riley of 3rd Wave Media, via the [Online CV Jekyll port](https://github.com/sharu725/online-cv). See the [theme license](LICENSE.md), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and the [Font Awesome license](assets/plugins/font-awesome/LICENSE.txt).
