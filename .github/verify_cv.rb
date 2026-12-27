@@ -7,11 +7,11 @@ require "uri"
 require "yaml"
 
 BASE = URI("https://alessandrolollo.github.io/alelollo-online-cv/")
-INTERNAL = %w[
-  AGENTS.md CURRENT_IMPLEMENTATION.md README.md docker-compose.yml Gemfile
-  Gemfile.lock backlog/config.yml backlog/tasks/example.md _previews/example.png
-  cv.json images/profile.jpg resume.js styles.css
+# Only these local paths need stand-ins when CI runs from a clean checkout.
+EXCLUSION_PROBES = %w[
+  AGENTS.md backlog/config.yml backlog/tasks/example.md _previews/example.png
 ].freeze
+INTERNAL_FILES = %w[README.md docker-compose.yml Gemfile Gemfile.lock].freeze
 
 def check_asset(site, parent, reference)
   uri = URI.join(parent, reference)
@@ -68,8 +68,7 @@ Dir.mktmpdir("verify-cv-") do |tmp|
   site = File.join(tmp, "site")
   system("git", "checkout-index", "--all", "--prefix=#{source}/", exception: true)
 
-  # Exercise the exclusions even when local-only files are absent in CI.
-  INTERNAL.each do |path|
+  EXCLUSION_PROBES.each do |path|
     file = File.join(source, path)
     next if File.exist?(file)
 
@@ -87,7 +86,8 @@ Dir.mktmpdir("verify-cv-") do |tmp|
   system("bundle", "exec", "jekyll", "build", "--strict_front_matter",
          "--destination", site, chdir: source, exception: true)
 
-  leaked = Dir.children(site) & INTERNAL.map { |path| path.split("/").first }
+  private_paths = INTERNAL_FILES + EXCLUSION_PROBES.map { |path| path.split("/").first }
+  leaked = Dir.children(site) & private_paths
   abort "Internal files published: #{leaked.join(', ')}" unless leaked.empty?
 
   if %w[print print.html].any? { |path| File.exist?(File.join(site, path)) }

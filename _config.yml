@@ -24,17 +24,11 @@ sass:
 exclude:
   - backlog/
   - AGENTS.md
-  - CURRENT_IMPLEMENTATION.md
   - README.md
   - docker-compose.yml
   - Gemfile
   - Gemfile.lock
   - _previews/
-  # Alternate CV implementation. The active portrait is in assets/images/.
-  - cv.json
-  - images/
-  - resume.js
-  - styles.css
 
 compress-site: yes
 
