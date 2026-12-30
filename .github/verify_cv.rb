@@ -6,7 +6,7 @@ require "tmpdir"
 require "uri"
 require "yaml"
 
-BASE = URI("https://alessandrolollo.github.io/alelollo-online-cv/")
+BASE = URI("https://alessandrolollo.github.io/cv/")
 # Only these local paths need stand-ins when CI runs from a clean checkout.
 EXCLUSION_PROBES = %w[
   AGENTS.md backlog/config.yml backlog/tasks/example.md _previews/example.png
