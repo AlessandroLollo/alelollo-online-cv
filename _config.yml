@@ -3,7 +3,7 @@
 # Site Settings
 title: Alessandro Lollo — CV
 url: "https://alessandrolollo.github.io"
-baseurl: "/alelollo-online-cv"
+baseurl: "/cv"
 
 description: Experienced Data Engineering professional (15+ years) specializing in data architecture, data engineering, and analytics.
 # Style will be applied only after restarting the build or serve. Just choose one of the options.

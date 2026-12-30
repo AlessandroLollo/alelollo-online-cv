@@ -1,12 +1,12 @@
 # Alessandro Lollo's online CV
 
-This repository contains the Jekyll site for [Alessandro Lollo's CV](https://alessandrolollo.github.io/alelollo-online-cv/).
+This repository contains the Jekyll site for [Alessandro Lollo's CV](https://alessandrolollo.github.io/cv/).
 
 ## Run locally
 
 ```sh
-git clone https://github.com/AlessandroLollo/alelollo-online-cv.git
-cd alelollo-online-cv
+git clone https://github.com/AlessandroLollo/cv.git
+cd cv
 ```
 
 With Docker and Docker Compose, start the Jekyll server from the repository root.
@@ -15,7 +15,7 @@ With Docker and Docker Compose, start the Jekyll server from the repository root
 docker compose up
 ```
 
-Open [the local CV](http://localhost:4000/alelollo-online-cv/) once Jekyll starts listening. The first run downloads the image and installs the gems. Press Ctrl+C to stop the server. To remove the stopped container and its network, run `docker compose down`.
+Open [the local CV](http://localhost:4000/cv/) once Jekyll starts listening. The first run downloads the image and installs the gems. Press Ctrl+C to stop the server. To remove the stopped container and its network, run `docker compose down`.
 
 For a native setup, use Ruby 3.1 to match CI and install the Bundler version listed in [Gemfile.lock](Gemfile.lock).
 
@@ -50,7 +50,7 @@ Review the local CV at narrow and wide viewport widths. Check the portrait, link
 
 ## Deploy
 
-GitHub Pages builds the site from the root of `main`. Keep `url` and `baseurl` in [`_config.yml`](_config.yml) aligned with the project URL. After merging an approved pull request with a passing Verify CV check, confirm the Pages deployment succeeded and open the [published CV](https://alessandrolollo.github.io/alelollo-online-cv/) to check the page and its assets.
+GitHub Pages builds the site from the root of `main`. Keep `url` and `baseurl` in [`_config.yml`](_config.yml) aligned with the project URL. After merging an approved pull request with a passing Verify CV check, confirm the Pages deployment succeeded and open the [published CV](https://alessandrolollo.github.io/cv/) to check the page and its assets.
 
 ## Track work in Backlog.md
 
